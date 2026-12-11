@@ -1,0 +1,5 @@
+/busfactor
+/dist/
+*.test
+*.out
+/coverage.*

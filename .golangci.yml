@@ -1,0 +1,25 @@
+version: "2"
+linters:
+  default: standard
+  enable:
+    - bodyclose
+    - misspell
+    - unconvert
+    - gosec
+  settings:
+    errcheck:
+      exclude-functions:
+        - fmt.Fprint
+        - fmt.Fprintf
+        - fmt.Fprintln
+    gosec:
+      excludes:
+        - G204 # we intentionally run git with arguments
+        - G304 # reading user-specified config files is the point
+        - G115 # int conversions are bounded (identity counts, hash modulo, colour bytes)
+        - G404 # math/rand only seeds the deterministic demo repository
+        - G301 # synthetic test/demo repositories
+  exclusions:
+    rules:
+      - path: _test\.go
+        linters: [gosec]
