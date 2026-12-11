@@ -1,0 +1,45 @@
+version: 2
+
+project_name: busfactor
+
+before:
+  hooks:
+    - go mod tidy
+
+builds:
+  - main: ./cmd/busfactor
+    binary: busfactor
+    env:
+      - CGO_ENABLED=0
+    goos: [linux, darwin, windows]
+    goarch: [amd64, arm64]
+    flags: [-trimpath]
+    ldflags:
+      - -s -w -X main.version={{.Version}}
+
+archives:
+  - formats: [tar.gz]
+    format_overrides:
+      - goos: windows
+        formats: [zip]
+    files: [LICENSE, README.md]
+
+checksum:
+  name_template: checksums.txt
+
+changelog:
+  sort: asc
+  filters:
+    exclude: ["^docs:", "^test:", "^ci:"]
+
+brews:
+  - name: busfactor
+    repository:
+      owner: RehmanaliMomin
+      name: homebrew-tap
+      token: "{{ .Env.HOMEBREW_TAP_GITHUB_TOKEN }}"
+    homepage: https://github.com/RehmanaliMomin/busfactor
+    description: Who would break this project if they won the lottery? Bus factor from git history.
+    license: MIT
+    test: |
+      system "#{bin}/busfactor", "--version"
