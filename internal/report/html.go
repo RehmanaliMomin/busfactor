@@ -21,6 +21,7 @@ var htmlTmpl = template.Must(template.New("report").Funcs(template.FuncMap{
 	"level":     Level,
 	"join":      func(s []string) string { return strings.Join(s, ", ") },
 	"thousands": func(n int) string { return thousands(n) },
+	"plural":    plural,
 	"ago":       func(r *Report, p PersonRow) string { return ago(r.AsOf, p.LastCommit) },
 	"serious":   SeriousSummary,
 	"summary":   func(rk Risk) string { return stripANSI(riskSummary(palette{}, rk)) },
@@ -52,7 +53,7 @@ footer{margin-top:48px;color:var(--mut);font-size:13px}code{font-size:13px}
 </head>
 <body><main>
 <h1><span class="badge">busfactor</span>{{.Repo}}</h1>
-<div class="mut">@ {{.Head}} · last commit {{date .}} · {{thousands .Stats.Commits}} commits · {{thousands .Stats.Files}} files · {{.Stats.People}} people ({{.Stats.Departed}} departed)</div>
+<div class="mut">@ {{.Head}} · last commit {{date .}} · {{plural .Stats.Commits "commit" "commits"}} · {{plural .Stats.Files "file" "files"}} · {{plural .Stats.People "person" "people"}} ({{.Stats.Departed}} departed)</div>
 <div class="head">{{if .Serious}}{{serious .}}{{else}}{{.Headline}}{{end}}</div>
 {{if and .Spotlight (not .Serious)}}<p class="roast">{{.Spotlight}}</p>{{end}}
 <div class="card">{{card .}}</div>

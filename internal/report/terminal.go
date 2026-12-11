@@ -60,8 +60,9 @@ func WriteTerminal(w io.Writer, r *Report, o TermOptions) error {
 	pf := func(format string, a ...any) { fmt.Fprintf(&b, format, a...) }
 
 	pf("%s %s %s\n", c.bus(" busfactor "), c.bold(r.Repo), c.dim("@ "+r.Head))
-	pf("%s\n\n", c.dim(fmt.Sprintf("%s commits · %s files · %d people (%d departed) · %s",
-		thousands(r.Stats.Commits), thousands(r.Stats.Files), r.Stats.People, r.Stats.Departed, elapsed(r.Stats.ElapsedMS))))
+	pf("%s\n\n", c.dim(fmt.Sprintf("%s · %s · %s (%d departed) · %s",
+		plural(r.Stats.Commits, "commit", "commits"), plural(r.Stats.Files, "file", "files"),
+		plural(r.Stats.People, "person", "people"), r.Stats.Departed, elapsed(r.Stats.ElapsedMS))))
 
 	bf := r.Overall.BusFactor
 	pf("  %s  %s  %s", c.bold("BUS FACTOR"), c.level(bf, fmt.Sprintf(" %d ", bf)), c.level(bf, strings.ToUpper(r.Overall.Level)))
@@ -349,7 +350,7 @@ func ago(ref, t time.Time) string {
 	case days < 45:
 		return fmt.Sprintf("%d days ago", days)
 	case days < 548:
-		return fmt.Sprintf("%d months ago", int(math.Round(float64(days)/30.44)))
+		return fmt.Sprintf("%d months ago", int(math.Floor(float64(days)/30.44)))
 	default:
 		return fmt.Sprintf("%.1f years ago", float64(days)/365.25)
 	}
@@ -378,4 +379,11 @@ func wrapText(s string, width int, indent string) string {
 		lines = append(lines, cur)
 	}
 	return strings.Join(lines, "\n"+indent)
+}
+
+func plural(n int, one, many string) string {
+	if n == 1 {
+		return "1 " + one
+	}
+	return thousands(n) + " " + many
 }

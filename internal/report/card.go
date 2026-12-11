@@ -163,8 +163,8 @@ func buildCard(r *Report) card {
 	bf := r.Overall.BusFactor
 	col := levelColor(bf)
 	add(cRect{X: pad, Y: 120, W: 320, H: 360, R: 28, Fill: cPanel})
-	add(cRect{X: pad, Y: 120, W: 320, H: 10, R: 5, Fill: col})
-	add(cText{X: pad + 160, Y: 186, Size: 24, Bold: true, Fill: cText2, Anchor: "middle", S: "BUS FACTOR"})
+	add(cRect{X: pad + 110, Y: 140, W: 100, H: 6, R: 3, Fill: col})
+	add(cText{X: pad + 160, Y: 192, Size: 24, Bold: true, Fill: cText2, Anchor: "middle", S: "BUS FACTOR"})
 	num := fmt.Sprint(bf)
 	add(cText{X: pad + 160, Y: 380, Size: 200, Bold: true, Fill: col, Anchor: "middle", S: num})
 	add(cText{X: pad + 160, Y: 445, Size: 28, Bold: true, Fill: col, Anchor: "middle", S: strings.ToUpper(r.Overall.Level)})
@@ -205,10 +205,17 @@ func buildCard(r *Report) card {
 		add(cText{X: x, Y: y, Size: 24, Bold: true, Fill: "#3ddc84", S: "No critical risks found."})
 	}
 
+	if len(r.Overall.KeyPeople) > 0 {
+		label := "KEY PEOPLE  "
+		lw := measure(label, 18, true)
+		add(cText{X: x, Y: 470, Size: 18, Bold: true, Fill: cText2, S: label})
+		add(cText{X: x + lw, Y: 470, Size: 22, Fill: cText1, S: fit(strings.Join(r.Overall.KeyPeople, ", "), 22, false, maxW-lw)})
+	}
+
 	// Footer.
 	add(cRect{X: pad, Y: 528, W: cardW - 2*pad, H: 2, R: 1, Fill: "#2b3357"})
-	stats := fmt.Sprintf("%s commits · %s files · %d people · %d departed",
-		thousands(r.Stats.Commits), thousands(r.Stats.Files), r.Stats.People, r.Stats.Departed)
+	stats := fmt.Sprintf("%s · %s · %s · %d departed", plural(r.Stats.Commits, "commit", "commits"),
+		plural(r.Stats.Files, "file", "files"), plural(r.Stats.People, "person", "people"), r.Stats.Departed)
 	add(cText{X: pad, Y: 580, Size: 22, Fill: cText2, S: stats})
 	add(cText{X: cardW - pad, Y: 580, Size: 22, Bold: true, Fill: cBus, Anchor: "end", S: "github.com/RehmanaliMomin/busfactor"})
 	return c

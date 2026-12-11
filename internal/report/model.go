@@ -327,6 +327,9 @@ func buildRisks(res *analysis.Result, dirs []analysis.Group, owners *analysis.Ow
 		switch {
 		case g.BusFactor == 0 && len(g.DepartedOwners) > 0:
 			p := g.DepartedOwners[0]
+			if archAncestor(dirs, red, g, p) {
+				continue
+			}
 			rk := Risk{
 				Kind: RiskArchaeological, Path: g.Path, Files: g.Files, Person: name(p),
 				Months: months(res.AsOf.Sub(res.People[p].Last)),
@@ -396,6 +399,18 @@ func buildRisks(res *analysis.Result, dirs []analysis.Group, owners *analysis.Ow
 		return a.Path < b.Path
 	})
 	return risks
+}
+
+// archAncestor reports whether a reported ancestor of g is already an
+// archaeological site led by the same departed person.
+func archAncestor(dirs []analysis.Group, red map[string]bool, g analysis.Group, person int) bool {
+	for _, p := range dirs {
+		if p.Path != g.Path && strings.HasPrefix(g.Path, p.Path) && !red[p.Path] &&
+			p.BusFactor == 0 && len(p.DepartedOwners) > 0 && p.DepartedOwners[0] == person {
+			return true
+		}
+	}
+	return false
 }
 
 func short(h string) string {

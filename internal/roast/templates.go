@@ -60,7 +60,7 @@ var singleOwner = []string{
 	"The documentation for {dir}/ is stored in {name}'s head. No backups.",
 	"{name} taking a two-week vacation is now a business continuity event for {dir}/.",
 	"{dir}/: single point of failure, first name {name}.",
-	"When {name} sneezes, {dir}/ catches a cold.",
+	"Every design decision in {dir}/ has the same author: {name}.",
 	"{name}'s notice period is the {dir}/ roadmap.",
 	"The {dir}/ on-call rotation is {name}, then {name}, then {name}.",
 	"{dir}/ was built by {name}, is maintained by {name}, and will be explained by {name}. Hopefully.",
