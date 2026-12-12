@@ -68,7 +68,7 @@ func NewProvider(cfg config.AI) (Provider, error) {
 		}
 		model := cfg.Model
 		if model == "" {
-			model = "gpt-5-mini"
+			model = "gpt-6-luna"
 		}
 		base := cfg.OpenAIBaseURL
 		if base == "" {
