@@ -11,10 +11,16 @@
 ## Install
 
 ```sh
+brew install RehmanaliMomin/tap/busfactor
+```
+
+Or download a binary for macOS, Linux or Windows from [Releases](https://github.com/RehmanaliMomin/busfactor/releases), or use Go:
+
+```sh
 go install github.com/RehmanaliMomin/busfactor/cmd/busfactor@latest
 ```
 
-Single static binary, no cgo, needs `git` on your `PATH`. (A Homebrew tap is configured in `.goreleaser.yaml` but no release has been cut yet.)
+Single static binary, no cgo, needs `git` on your `PATH`.
 
 ## Usage
 
