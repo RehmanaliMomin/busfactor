@@ -32,14 +32,20 @@ changelog:
   filters:
     exclude: ["^docs:", "^test:", "^ci:"]
 
-brews:
+homebrew_casks:
   - name: busfactor
+    binaries:
+      - busfactor
     repository:
       owner: RehmanaliMomin
       name: homebrew-tap
       token: "{{ .Env.HOMEBREW_TAP_GITHUB_TOKEN }}"
     homepage: https://github.com/RehmanaliMomin/busfactor
     description: Who would break this project if they won the lottery? Bus factor from git history.
-    license: MIT
-    test: |
-      system "#{bin}/busfactor", "--version"
+    hooks:
+      post:
+        # the binaries are not signed/notarized: drop macOS quarantine
+        install_steps: |
+          on_macos do
+            run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{ .StagedPath }}/busfactor"]
+          end
